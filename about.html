@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us – FlameHouse</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .about-hero {
+      padding: 140px 5% 100px;
+      background:
+        linear-gradient(135deg, rgba(26,10,0,0.90) 0%, rgba(45,21,0,0.75) 50%, rgba(192,57,43,0.5) 100%),
+        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80') center/cover no-repeat;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .about-hero { grid-template-columns: 1fr; }
+      .about-hero-img { display: none; }
+    }
+
+    .about-hero-img {
+      border-radius: 24px;
+      overflow: hidden;
+      height: 460px;
+      position: relative;
+    }
+
+    .about-hero-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 24px;
+      border: 3px solid rgba(244,161,27,0.3);
+    }
+
+    .about-hero-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      background: linear-gradient(135deg, transparent 60%, rgba(192,57,43,0.2));
+    }
+
+    .about-hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .about-hero-content h1 span { color: var(--gold); }
+
+    .about-hero-content p {
+      color: rgba(255,255,255,0.72);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 36px;
+    }
+
+    /* ── STORY ── */
+    .story {
+      padding: 100px 5%;
+      background: var(--cream);
+    }
+
+    .story-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) { .story-inner { grid-template-columns: 1fr; gap: 48px; } }
+
+    .story-img {
+      border-radius: 24px;
+      overflow: hidden;
+      height: 500px;
+      position: relative;
+    }
+
+    .story-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .story-badge {
+      position: absolute;
+      bottom: 28px; left: 28px;
+      background: var(--crimson);
+      color: white;
+      padding: 16px 24px;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .story-badge h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+    }
+
+    .story-badge p { font-size: 0.8rem; opacity: 0.85; margin-top: 2px; }
+
+    .story-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .story-text h2 span { color: var(--crimson); }
+
+    .story-text p {
+      color: var(--charcoal);
+      font-size: 0.98rem;
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+
+    /* ── MISSION VISION ── */
+    .mission-vision {
+      padding: 100px 5%;
+      background: var(--dark);
+    }
+
+    .mv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    @media (max-width: 700px) { .mv-grid { grid-template-columns: 1fr; } }
+
+    .mv-card {
+      border-radius: 24px;
+      padding: 48px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mv-card-mission {
+      background: linear-gradient(135deg, var(--crimson-dark), var(--crimson));
+    }
+
+    .mv-card-vision {
+      background: linear-gradient(135deg, #1a3a1a, #2d6a2d);
+    }
+
+    .mv-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .mv-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .mv-card p {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.96rem;
+      line-height: 1.8;
+    }
+
+    .mv-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+
+    /* ── WHY CHOOSE US ── */
+    .why-us {
+      padding: 100px 5%;
+      background: var(--cream);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+      margin-top: 56px;
+    }
+
+    .why-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(26,10,0,0.07);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .why-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 48px rgba(26,10,0,0.14);
+    }
+
+    .why-card:hover::before { transform: scaleX(1); }
+
+    .why-icon {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, rgba(192,57,43,0.1), rgba(244,161,27,0.1));
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 20px;
+      transition: background 0.3s;
+    }
+
+    .why-card:hover .why-icon {
+      background: linear-gradient(135deg, var(--crimson), var(--gold));
+    }
+
+    .why-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .why-card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ── TEAM ── */
+    .team {
+      padding: 100px 5%;
+      background: var(--white);
+      text-align: center;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 28px;
+      margin-top: 56px;
+    }
+
+    .team-card {
+      text-align: center;
+    }
+
+    .team-avatar {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      overflow: hidden;
+      border: 4px solid var(--gold);
+    }
+
+    .team-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .team-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .team-role {
+      font-size: 0.84rem;
+      color: var(--crimson);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-icon">🔥</div>
+    <div class="logo-text">Flame<span>House</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="about.html" class="active">About Us</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="menu.html" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="about-hero">
+  <div class="about-hero-content">
+    <div class="section-tag" style="background:rgba(244,161,27,0.15);color:var(--gold);margin-bottom:20px;">Our Story</div>
+    <h1>More Than Food.<br/>We Serve <span>Memories.</span></h1>
+    <p>FlameHouse was born from a single belief: that great food has the power to bring people together, spark conversations, and create moments that last a lifetime.</p>
+    <a href="#story" class="btn btn-gold">Read Our Story ↓</a>
+  </div>
+  <div class="about-hero-img">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="FlameHouse Restaurant"/>
+  </div>
+</section>
+
+<!-- OUR STORY -->
+<section class="story" id="story">
+  <div class="story-inner">
+    <div class="story-img">
+      <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=800&q=80" alt="Chef at work"/>
+      <div class="story-badge">
+        <h3>15+</h3>
+        <p>Years of Excellence</p>
+      </div>
+    </div>
+    <div class="story-text">
+      <div class="section-tag">The Beginning</div>
+      <h2>From a Small Kitchen<br/>to <span>Karachi's Favourite</span></h2>
+      <p>It all started in 2010 with a small charcoal grill, a family recipe, and an unwavering dream. Our founder, Chef Imran Siddiqui, had spent years perfecting the art of flame cooking in kitchens across Pakistan before deciding to share his passion with the world.</p>
+      <p>What began as a 10-table eatery in Gulshan-e-Iqbal quickly earned a reputation for exceptional flavour, genuine hospitality, and dishes you simply couldn't find anywhere else in the city.</p>
+      <p>Today, FlameHouse serves over 500 guests daily, but our commitment to that original spirit — fresh ingredients, real fire, and food made with love — has never wavered.</p>
+      <a href="menu.html" class="btn btn-primary" style="margin-top:12px;">See Our Menu →</a>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section class="mission-vision">
+  <div style="text-align:center; margin-bottom:56px;">
+    <div class="section-tag" style="background:rgba(244,161,27,0.15);color:var(--gold);margin:0 auto 16px;">Purpose & Direction</div>
+    <h2 class="section-title" style="color:var(--white);">Our <span>Mission</span> & Vision</h2>
+  </div>
+  <div class="mv-grid">
+    <div class="mv-card mv-card-mission">
+      <span class="mv-icon">🎯</span>
+      <h3>Our Mission</h3>
+      <p>To serve premium, flame-crafted food that is made with the highest quality ingredients, prepared with skill and passion, and delivered with genuine warmth. We are committed to making every meal a celebration — whether it's a quick lunch or a special occasion dinner.</p>
+    </div>
+    <div class="mv-card mv-card-vision">
+      <span class="mv-icon">🌟</span>
+      <h3>Our Vision</h3>
+      <p>To become South Asia's most beloved premium dining brand — a place where innovation meets tradition, where every guest feels like family, and where exceptional food is accessible to everyone. We envision a future with FlameHouse restaurants in every major city, united by the same fire and flavour.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-us">
+  <div style="text-align:center;">
+    <div class="section-tag">Our Promise</div>
+    <h2 class="section-title">Why Choose <span>FlameHouse?</span></h2>
+    <p class="section-sub" style="margin:0 auto;">We don't just serve food — we deliver an experience grounded in quality and care.</p>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🌿</div>
+      <h3>Fresh Ingredients</h3>
+      <p>We source locally grown vegetables and premium proteins daily. No frozen shortcuts — only the freshest produce makes it into your plate.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🏅</div>
+      <h3>Best Quality Food</h3>
+      <p>Every dish passes our 7-point quality check before it reaches your table. Our chefs take pride in consistency and excellence with each order.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⚡</div>
+      <h3>Fast Delivery</h3>
+      <p>Order online and receive your food within 30 minutes. Our fleet of insulated delivery riders ensures your food arrives hot and fresh.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💛</div>
+      <h3>Customer Satisfaction</h3>
+      <p>Over 15,000 happy customers and a 4.9-star average rating. We listen, we improve, and we always go the extra mile to make things right.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+  <div class="section-tag" style="margin:0 auto 16px;">The People Behind the Fire</div>
+  <h2 class="section-title">Meet Our <span>Team</span></h2>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">
+        <img src="https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=200&q=80" alt="Chef Imran"/>
+      </div>
+      <div class="team-name">Chef Imran Siddiqui</div>
+      <div class="team-role">Founder & Head Chef</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">
+        <img src="https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?w=200&q=80" alt="Chef Sara"/>
+      </div>
+      <div class="team-name">Chef Sara Malik</div>
+      <div class="team-role">Pastry & Desserts</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">
+        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=200&q=80" alt="Chef Ali"/>
+      </div>
+      <div class="team-name">Chef Ali Hassan</div>
+      <div class="team-role">BBQ & Grill Master</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">
+        <img src="https://images.unsplash.com/photo-1622255735519-5cebd1924a15?w=200&q=80" alt="Chef Zara"/>
+      </div>
+      <div class="team-name">Chef Zara Ahmed</div>
+      <div class="team-role">Pizza & Italian</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🔥</div>
+        <div class="logo-text">Flame<span>House</span></div>
+      </a>
+      <p>Premium food experiences in the heart of Karachi. Every dish tells a story of passion, quality, and unforgettable flavour.</p>
+      <div class="social-links" style="margin-top:20px;">
+        <a href="#">📘</a><a href="#">📸</a><a href="#">🐦</a><a href="#">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="menu.html#burgers">Burgers</a></li>
+        <li><a href="menu.html#pizza">Pizza</a></li>
+        <li><a href="menu.html#bbq">BBQ</a></li>
+        <li><a href="menu.html#desserts">Desserts</a></li>
+        <li><a href="menu.html#drinks">Drinks</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Visit Us</h4>
+      <p>📍 Block 14, Gulshan-e-Iqbal, Karachi</p>
+      <p>📞 +92 321 456 7890</p>
+      <p>✉️ hello@flamehouse.pk</p>
+      <p>🕐 Daily: 11 AM – 1 AM</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 FlameHouse. All rights reserved.</span>
+    <span>Made with ❤️ in Karachi</span>
+  </div>
+</footer>
+
+</body>
+</html>

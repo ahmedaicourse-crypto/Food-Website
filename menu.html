@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menu – FlameHouse</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .menu-hero {
+      padding: 140px 5% 80px;
+      background:
+        linear-gradient(135deg, rgba(26,10,0,0.92) 0%, rgba(192,57,43,0.55) 100%),
+        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80') center/cover no-repeat;
+      text-align: center;
+    }
+
+    .menu-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .menu-hero h1 span { color: var(--gold); }
+
+    .menu-hero p {
+      color: rgba(255,255,255,0.7);
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      position: sticky;
+      top: 72px;
+      z-index: 99;
+      background: var(--white);
+      padding: 0 5%;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    }
+
+    .filter-inner {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filter-inner::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      padding: 18px 24px;
+      background: none;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.25s;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-btn:hover { color: var(--crimson); }
+
+    .filter-btn.active {
+      color: var(--crimson);
+      border-bottom-color: var(--crimson);
+    }
+
+    /* ── MENU SECTION ── */
+    .menu-section {
+      padding: 80px 5%;
+    }
+
+    .menu-section:nth-child(even) { background: var(--cream); }
+    .menu-section:nth-child(odd)  { background: var(--white); }
+
+    .menu-section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .menu-section-icon {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--crimson), var(--gold));
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+    }
+
+    .menu-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--dark);
+    }
+
+    .menu-section-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    /* ── ITEM ROW (for drinks) ── */
+    .menu-row {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .menu-row-item {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 2px 16px rgba(26,10,0,0.06);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .menu-row-item:hover {
+      transform: translateX(8px);
+      box-shadow: 0 6px 28px rgba(26,10,0,0.12);
+    }
+
+    .menu-row-img {
+      width: 80px; height: 80px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .menu-row-body { flex: 1; }
+
+    .menu-row-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .menu-row-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .menu-row-price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--crimson);
+      font-family: 'Playfair Display', serif;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-icon">🔥</div>
+    <div class="logo-text">Flame<span>House</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html" class="active">Menu</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="menu.html" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="menu-hero">
+  <div class="section-tag" style="background:rgba(244,161,27,0.15);color:var(--gold);margin-bottom:20px;">Our Menu</div>
+  <h1>Food That <span>Fuels</span><br/>Your Soul</h1>
+  <p>Crafted with the finest ingredients, every item is made fresh to order.</p>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <button class="filter-btn active" data-target="burgers">🍔 Burgers</button>
+    <button class="filter-btn" data-target="pizza">🍕 Pizza</button>
+    <button class="filter-btn" data-target="bbq">🥩 BBQ</button>
+    <button class="filter-btn" data-target="fastfood">🍟 Fast Food</button>
+    <button class="filter-btn" data-target="desserts">🍦 Desserts</button>
+    <button class="filter-btn" data-target="drinks">🥤 Drinks</button>
+  </div>
+</div>
+
+<!-- ── BURGERS ── -->
+<section class="menu-section" id="burgers">
+  <div class="menu-section-header">
+    <div class="menu-section-icon">🍔</div>
+    <div>
+      <div class="menu-section-title">Burgers</div>
+      <div class="menu-section-sub">Hand-formed patties, toasted buns, bold flavours</div>
+    </div>
+  </div>
+  <div class="menu-grid">
+    <div class="food-card">
+      <div class="food-card-img-wrap">
+        <img class="food-card-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Signature Burger"/>
+        <span class="food-badge">⭐ #1 Choice</span>
+      </div>
+      <div class="food-card-body">
+        <div class="food-card-name">FlameHouse Signature</div>
+        <p class="food-card-desc">Double smash patty, aged cheddar, caramelized onions & secret flame sauce.</p>
+        <div class="food-card-footer">
+          <span class="food-price">Rs. 850</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="food-card">
+      <div class="food-card-img-wrap">
+        <img class="food-card-img" src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=80" alt="Crispy Chicken Burger"/>
+      </div>
+      <div class="food-card-body">
+        <div class="food-card-name">Crispy Zinger</div>
+        <p class="food-card-desc">Southern-fried chicken fillet, coleslaw, jalapeños, garlic mayo.</p>
+        <div class="food-card-footer">
+          <span class="food-price">Rs. 750</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="food-card">
+      <div class="food-card-img-wrap">
+        <img class="food-card-img" src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600&q=80" alt="Mushroom Swiss Burger"/>
+        <span class="food-badge">🆕 New</span>
+      </div>
+      <div class="food-card-body">
+        <div class="food-card-name">Mushroom Swiss</div>
+        <p class="food-card-desc">Angus beef, sautéed mushrooms, Swiss cheese, truffle aioli on brioche.</p>
+        <div class="food-card-footer">
+          <span class="food-price">Rs. 920</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PIZZA ── -->
+<section class="menu-section" id="pizza">
+  <div class="menu-section-header">
+    <div class="menu-section-icon">🍕</div>
+    <div>
+      <div class="menu-section-title">Pizza</div>
+      <div class="menu-section-sub">Wood-fired at 450°C for the perfect crust</div>
+    </div>
+  </div>
+  <div class="menu-grid">
+    <div class="food-card">
+      <div class="food-card-img-wrap">
+        <img class="food-card-img" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80" alt="Margherita"/>
+        <span class="food-badge">🔥 Classic</span>
+      </div>
+      <div class="food-card-body">
+        <div class="food-card-name">Wood-Fired Margherita</div>
+        <p class="food-card-desc">San Marzano tomatoes, buffalo mozzarella, fresh basil, extra-virgin olive oil.</p>
+        <div class="food-card-footer">
+          <span class="food-price">Rs. 1,100</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="food-card">
+      <div class="food-card-img-wrap">
+        <img class="food-card-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="BBQ Chicken Pizza"/>
+        <span class="food-badge">⭐ Top Pick</span>
+      </div>
+      <div class="food-card-body">
+        <div class="food-card-name">BBQ Chicken Pizza</div>
+        <p class="food-card-desc">Smoked chicken, red onion, mozzarella, BBQ base, drizzled ranch.</p>
+        <div class="food-card-footer">
+          <span class="food-price">Rs. 1,350</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="food-card">
+      <div class="food-card-img-wrap">
+        <img class="food-card-img" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80" alt="Meat Feast Pizza"/>
+      </div>
+      <div class="food-card-body">
+        <div class="food-card-name">Meat Lovers Feast</div>
+        <p class="food-card-desc">Pepperoni, beef mince, chicken tikka, jalapeños, triple cheese blend.</p>
+        <div class="food-card-footer">
+          <span class="food-price">Rs. 1,600</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BBQ ── -->
+<section class="menu-section" id="bbq">
+  <div class="menu-section-header">
+    <div class="menu-section-icon">🥩</div>
+    <div>
+      <div class="menu-section-title">BBQ Grills</div>
+      <div class="menu-section-sub">Slow-cooked over real charcoal for max flavour</div>
+    </div>
+  </div>
+  <div class="menu-grid">
+    <div class="food-card">
+      <div class="food-card-img-wrap">
+        <img class="food-card-img" src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=600&q=80" alt="Mixed Grill Platter"/>
+        <span class="food-badge">🏆 Signature</span>
+      </div>
+      <div class="food-card-body">
+        <div class="food-card-name">Mixed Grill Platter</div>
+        <p class="food-card-desc">Seekh kebab, chicken tikka, lamb chops, naan, raita, grilled vegetables.</p>
+        <div class="food-card-footer">
+          <span class="food-price">Rs. 1,850</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="food-card">
+      <div class="food-card-img-wrap">
+        <img class="food-card-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="BBQ Ribs"/>
+        <span class="food-badge">🔥 Spicy</span>
+      </div>
+      <div class="food-card-body">
+        <div class="food-card-name">FlameHouse Ribs</div>
+        <p class="food-card-desc">Slow-smoked beef ribs, glazed with our house BBQ sauce, served with fries.</p>
+        <div class="food-card-footer">
+          <span class="food-price">Rs. 2,200</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAST FOOD ── -->
+<section class="menu-section" id="fastfood">
+  <div class="menu-section-header">
+    <div class="menu-section-icon">🍟</div>
+    <div>
+      <div class="menu-section-title">Fast Food</div>
+      <div class="menu-section-sub">Quick, satisfying, always hot & crispy</div>
+    </div>
+  </div>
+  <div class="menu-grid">
+    <div class="food-card">
+      <div class="food-card-img-wrap">
+        <img class="food-card-img" src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=600&q=80" alt="Loaded Fries"/>
+        <span class="food-badge">🧀 Loaded</span>
+      </div>
+      <div class="food-card-body">
+        <div class="food-card-name">Loaded Cheese Fries</div>
+        <p class="food-card-desc">Crispy seasoned fries topped with nacho cheese, jalapeños, sour cream, chives.</p>
+        <div class="food-card-footer">
+          <span class="food-price">Rs. 550</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="food-card">
+      <div class="food-card-img-wrap">
+        <img class="food-card-img" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600&q=80" alt="Club Sandwich"/>
+      </div>
+      <div class="food-card-body">
+        <div class="food-card-name">Triple Club Sandwich</div>
+        <p class="food-card-desc">Chicken, turkey, bacon, lettuce, tomato, avocado aioli on toasted sourdough.</p>
+        <div class="food-card-footer">
+          <span class="food-price">Rs. 680</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="food-card">
+      <div class="food-card-img-wrap">
+        <img class="food-card-img" src="https://images.unsplash.com/photo-1645117661213-8c8a1de53bce?w=600&q=80" alt="Pasta"/>
+        <span class="food-badge">🆕 New</span>
+      </div>
+      <div class="food-card-body">
+        <div class="food-card-name">Creamy Chicken Pasta</div>
+        <p class="food-card-desc">Penne in a rich parmesan cream sauce with grilled chicken, sundried tomatoes.</p>
+        <div class="food-card-footer">
+          <span class="food-price">Rs. 780</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DESSERTS ── -->
+<section class="menu-section" id="desserts">
+  <div class="menu-section-header">
+    <div class="menu-section-icon">🍦</div>
+    <div>
+      <div class="menu-section-title">Desserts</div>
+      <div class="menu-section-sub">Sweet finales to a perfect meal</div>
+    </div>
+  </div>
+  <div class="menu-grid">
+    <div class="food-card">
+      <div class="food-card-img-wrap">
+        <img class="food-card-img" src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80" alt="Lava Cake"/>
+        <span class="food-badge">❤️ Favourite</span>
+      </div>
+      <div class="food-card-body">
+        <div class="food-card-name">Molten Lava Cake</div>
+        <p class="food-card-desc">Warm dark chocolate cake with a gooey centre, served with vanilla ice cream.</p>
+        <div class="food-card-footer">
+          <span class="food-price">Rs. 480</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="food-card">
+      <div class="food-card-img-wrap">
+        <img class="food-card-img" src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=80" alt="Ice Cream"/>
+      </div>
+      <div class="food-card-body">
+        <div class="food-card-name">Scoops & Sundaes</div>
+        <p class="food-card-desc">3 scoops of premium gelato, hot fudge, whipped cream, cherries on top.</p>
+        <div class="food-card-footer">
+          <span class="food-price">Rs. 380</span>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DRINKS ── -->
+<section class="menu-section" id="drinks">
+  <div class="menu-section-header">
+    <div class="menu-section-icon">🥤</div>
+    <div>
+      <div class="menu-section-title">Drinks</div>
+      <div class="menu-section-sub">Fresh, chilled, crafted to refresh</div>
+    </div>
+  </div>
+  <div class="menu-row">
+    <div class="menu-row-item">
+      <img class="menu-row-img" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=300&q=80" alt="Mango Juice"/>
+      <div class="menu-row-body">
+        <div class="menu-row-name">Fresh Mango Juice</div>
+        <div class="menu-row-desc">100% natural Sindhri mangoes, chilled & served fresh</div>
+      </div>
+      <div class="menu-row-price">Rs. 280</div>
+      <button class="add-btn">+</button>
+    </div>
+    <div class="menu-row-item">
+      <img class="menu-row-img" src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=300&q=80" alt="Lemonade"/>
+      <div class="menu-row-body">
+        <div class="menu-row-name">Sparkling Lemonade</div>
+        <div class="menu-row-desc">Fresh squeezed with mint, basil and a hint of ginger</div>
+      </div>
+      <div class="menu-row-price">Rs. 220</div>
+      <button class="add-btn">+</button>
+    </div>
+    <div class="menu-row-item">
+      <img class="menu-row-img" src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=300&q=80" alt="Milkshake"/>
+      <div class="menu-row-body">
+        <div class="menu-row-name">Thick Milkshake</div>
+        <div class="menu-row-desc">Oreo, chocolate, strawberry or vanilla — your choice</div>
+      </div>
+      <div class="menu-row-price">Rs. 350</div>
+      <button class="add-btn">+</button>
+    </div>
+    <div class="menu-row-item">
+      <img class="menu-row-img" src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=300&q=80" alt="Cold Coffee"/>
+      <div class="menu-row-body">
+        <div class="menu-row-name">Iced Cold Coffee</div>
+        <div class="menu-row-desc">Double espresso, oat milk, vanilla syrup, crushed ice</div>
+      </div>
+      <div class="menu-row-price">Rs. 300</div>
+      <button class="add-btn">+</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🔥</div>
+        <div class="logo-text">Flame<span>House</span></div>
+      </a>
+      <p>Premium food experiences in the heart of Karachi. Every dish tells a story of passion, quality, and unforgettable flavour.</p>
+      <div class="social-links" style="margin-top:20px;">
+        <a href="#">📘</a><a href="#">📸</a><a href="#">🐦</a><a href="#">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#burgers">Burgers</a></li>
+        <li><a href="#pizza">Pizza</a></li>
+        <li><a href="#bbq">BBQ</a></li>
+        <li><a href="#desserts">Desserts</a></li>
+        <li><a href="#drinks">Drinks</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Visit Us</h4>
+      <p>📍 Block 14, Gulshan-e-Iqbal, Karachi</p>
+      <p>📞 +92 321 456 7890</p>
+      <p>✉️ hello@flamehouse.pk</p>
+      <p>🕐 Daily: 11 AM – 1 AM</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 FlameHouse. All rights reserved.</span>
+    <span>Made with ❤️ in Karachi</span>
+  </div>
+</footer>
+
+<script>
+  // Filter navigation
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.dataset.target;
+      const section = document.getElementById(target);
+      if (section) {
+        const offset = 72 + 56; // navbar + filterbar
+        const top = section.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Add to cart feedback
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.textContent = '✓';
+      this.style.background = '#27ae60';
+      setTimeout(() => { this.textContent = '+'; this.style.background = ''; }, 1200);
+    });
+  });
+
+  // Update active filter on scroll
+  const sections = ['burgers','pizza','bbq','fastfood','desserts','drinks'];
+  window.addEventListener('scroll', () => {
+    let current = sections[0];
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top < 200) current = id;
+    });
+    filterBtns.forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.target === current);
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact – FlameHouse</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .contact-hero {
+      padding: 140px 5% 80px;
+      background:
+        linear-gradient(135deg, rgba(26,10,0,0.92) 0%, rgba(192,57,43,0.6) 100%),
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&q=80') center/cover no-repeat;
+      text-align: center;
+    }
+
+    .contact-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .contact-hero h1 span { color: var(--gold); }
+
+    .contact-hero p {
+      color: rgba(255,255,255,0.72);
+      font-size: 1.05rem;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ── CONTACT GRID ── */
+    .contact-section {
+      padding: 100px 5%;
+      background: var(--cream);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    /* ── INFO CARDS ── */
+    .info-cards { display: flex; flex-direction: column; gap: 20px; }
+
+    .info-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 28px 28px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      box-shadow: 0 4px 20px rgba(26,10,0,0.07);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .info-card:hover {
+      transform: translateX(6px);
+      box-shadow: 0 8px 32px rgba(26,10,0,0.12);
+    }
+
+    .info-card-icon {
+      width: 54px; height: 54px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .icon-red   { background: rgba(192,57,43,0.1); }
+    .icon-gold  { background: rgba(244,161,27,0.1); }
+    .icon-green { background: rgba(39,174,96,0.1); }
+    .icon-blue  { background: rgba(41,128,185,0.1); }
+
+    .info-card-body h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .info-card-body p,
+    .info-card-body a {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      text-decoration: none;
+      transition: color 0.2s;
+      display: block;
+    }
+
+    .info-card-body a:hover { color: var(--crimson); }
+
+    /* ── SOCIAL ── */
+    .social-section {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(26,10,0,0.07);
+    }
+
+    .social-section h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+
+    .social-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .social-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      transition: background 0.25s;
+    }
+
+    .social-item:hover { background: var(--cream); }
+
+    .social-item-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .fb   { background: #1877f2; }
+    .ig   { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .tw   { background: #1da1f2; }
+    .yt   { background: #ff0000; }
+
+    .social-item-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .social-item-handle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ── FORM ── */
+    .contact-form-wrap {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 48px 44px;
+      box-shadow: 0 8px 40px rgba(26,10,0,0.1);
+    }
+
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .form-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 550px) { .form-row { grid-template-columns: 1fr; } }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      letter-spacing: 0.3px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 14px 18px;
+      border: 2px solid #e8ddd4;
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      color: var(--dark);
+      background: var(--cream);
+      transition: border-color 0.25s, box-shadow 0.25s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 4px rgba(192,57,43,0.1);
+      background: var(--white);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      background: var(--crimson);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+      box-shadow: 0 6px 24px rgba(192,57,43,0.35);
+    }
+
+    .form-submit:hover {
+      background: var(--crimson-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(192,57,43,0.45);
+    }
+
+    .form-submit:active { transform: translateY(0); }
+
+    /* ── SUCCESS ── */
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 32px;
+      background: rgba(39,174,96,0.08);
+      border: 2px solid rgba(39,174,96,0.25);
+      border-radius: 16px;
+      margin-top: 24px;
+    }
+
+    .success-msg.show { display: block; }
+
+    .success-msg h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #27ae60;
+      margin-bottom: 8px;
+    }
+
+    .success-msg p { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* ── MAP SECTION ── */
+    .map-section {
+      padding: 0 5% 100px;
+      background: var(--cream);
+    }
+
+    .map-wrap {
+      border-radius: 24px;
+      overflow: hidden;
+      height: 380px;
+      box-shadow: 0 8px 40px rgba(26,10,0,0.12);
+      background: linear-gradient(135deg, #2c1a0e, #3d2314);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .map-placeholder-icon { font-size: 3rem; }
+
+    .map-placeholder-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--white);
+    }
+
+    .map-placeholder-sub {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ── HOURS ── */
+    .hours {
+      padding: 80px 5%;
+      background: var(--dark);
+    }
+
+    .hours-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    @media (max-width: 700px) { .hours-inner { grid-template-columns: 1fr; } }
+
+    .hours h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 32px;
+    }
+
+    .hours h2 span { color: var(--gold); }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hours-day { color: rgba(255,255,255,0.7); font-size: 0.9rem; font-weight: 500; }
+    .hours-time { color: var(--gold); font-size: 0.9rem; font-weight: 600; }
+
+    .hours-img {
+      border-radius: 20px;
+      overflow: hidden;
+      height: 360px;
+    }
+
+    .hours-img img { width: 100%; height: 100%; object-fit: cover; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-icon">🔥</div>
+    <div class="logo-text">Flame<span>House</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+    <li><a href="menu.html" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="contact-hero">
+  <div class="section-tag" style="background:rgba(244,161,27,0.15);color:var(--gold);margin:0 auto 20px;">Get In Touch</div>
+  <h1>We'd Love to <span>Hear</span><br/>From You</h1>
+  <p>Have a question, feedback, or want to make a reservation? Reach us anytime — we're here for you.</p>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section">
+  <div class="contact-grid">
+
+    <!-- LEFT: Info -->
+    <div>
+      <div class="section-tag" style="margin-bottom:16px;">Contact Details</div>
+      <h2 class="section-title" style="font-size:1.8rem; margin-bottom:32px;">
+        Find Us, Call Us,<br/><span>Visit Us</span>
+      </h2>
+
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="info-card-icon icon-red">📍</div>
+          <div class="info-card-body">
+            <h4>Restaurant Address</h4>
+            <p>Block 14, Gulshan-e-Iqbal<br/>Karachi, Sindh 75300, Pakistan</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon icon-gold">📞</div>
+          <div class="info-card-body">
+            <h4>Phone Numbers</h4>
+            <a href="tel:+923214567890">+92 321 456 7890</a>
+            <a href="tel:+92213456789">+92 21 345 6789 (Landline)</a>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon icon-green">✉️</div>
+          <div class="info-card-body">
+            <h4>Email Address</h4>
+            <a href="mailto:hello@flamehouse.pk">hello@flamehouse.pk</a>
+            <a href="mailto:reservations@flamehouse.pk">reservations@flamehouse.pk</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social -->
+      <div class="social-section" style="margin-top:24px;">
+        <h4>Follow Us on Social Media</h4>
+        <div class="social-list">
+          <a href="#" class="social-item">
+            <div class="social-item-icon fb">📘</div>
+            <div>
+              <div class="social-item-name">Facebook</div>
+              <div class="social-item-handle">@FlameHouseKarachi</div>
+            </div>
+          </a>
+          <a href="#" class="social-item">
+            <div class="social-item-icon ig">📸</div>
+            <div>
+              <div class="social-item-name">Instagram</div>
+              <div class="social-item-handle">@flamehouse.pk</div>
+            </div>
+          </a>
+          <a href="#" class="social-item">
+            <div class="social-item-icon tw">🐦</div>
+            <div>
+              <div class="social-item-name">Twitter / X</div>
+              <div class="social-item-handle">@FlameHousePK</div>
+            </div>
+          </a>
+          <a href="#" class="social-item">
+            <div class="social-item-icon yt">▶️</div>
+            <div>
+              <div class="social-item-name">YouTube</div>
+              <div class="social-item-handle">FlameHouse Official</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Form -->
+    <div class="contact-form-wrap">
+      <div class="form-title">Send Us a Message</div>
+      <div class="form-sub">We'll get back to you within 24 hours.</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="firstName" placeholder="Ahmed"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="lastName" placeholder="Khan"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="ahmed@example.com"/>
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="+92 300 000 0000"/>
+      </div>
+
+      <div class="form-group">
+        <label>Subject</label>
+        <select id="subject">
+          <option value="">Select a subject...</option>
+          <option>Make a Reservation</option>
+          <option>General Inquiry</option>
+          <option>Feedback / Complaint</option>
+          <option>Catering / Events</option>
+          <option>Delivery Issue</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Your Message</label>
+        <textarea id="message" placeholder="Tell us how we can help you..."></textarea>
+      </div>
+
+      <button class="form-submit" onclick="submitForm()">Send Message 🚀</button>
+
+      <div class="success-msg" id="successMsg">
+        <h4>✅ Message Sent!</h4>
+        <p>Thank you for reaching out. Our team will respond within 24 hours.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MAP PLACEHOLDER -->
+<section class="map-section">
+  <div class="map-wrap">
+    <div class="map-placeholder-icon">🗺️</div>
+    <div class="map-placeholder-text">FlameHouse, Gulshan-e-Iqbal</div>
+    <div class="map-placeholder-sub">Block 14, Karachi, Sindh 75300</div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section class="hours">
+  <div class="hours-inner">
+    <div>
+      <h2>Opening <span>Hours</span></h2>
+      <div class="hours-row"><span class="hours-day">Monday – Thursday</span><span class="hours-time">11:00 AM – 12:00 AM</span></div>
+      <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">11:00 AM – 1:00 AM</span></div>
+      <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">10:00 AM – 1:00 AM</span></div>
+      <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">10:00 AM – 1:00 AM</span></div>
+      <div class="hours-row"><span class="hours-day">Public Holidays</span><span class="hours-time">10:00 AM – 12:00 AM</span></div>
+      <p style="color:rgba(255,255,255,0.4);font-size:0.82rem;margin-top:24px;">Kitchen closes 30 minutes before closing time.</p>
+    </div>
+    <div class="hours-img">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700&q=80" alt="Restaurant Interior"/>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🔥</div>
+        <div class="logo-text">Flame<span>House</span></div>
+      </a>
+      <p>Premium food experiences in the heart of Karachi. Every dish tells a story of passion, quality, and unforgettable flavour.</p>
+      <div class="social-links" style="margin-top:20px;">
+        <a href="#">📘</a><a href="#">📸</a><a href="#">🐦</a><a href="#">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="menu.html#burgers">Burgers</a></li>
+        <li><a href="menu.html#pizza">Pizza</a></li>
+        <li><a href="menu.html#bbq">BBQ</a></li>
+        <li><a href="menu.html#desserts">Desserts</a></li>
+        <li><a href="menu.html#drinks">Drinks</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Visit Us</h4>
+      <p>📍 Block 14, Gulshan-e-Iqbal, Karachi</p>
+      <p>📞 +92 321 456 7890</p>
+      <p>✉️ hello@flamehouse.pk</p>
+      <p>🕐 Daily: 11 AM – 1 AM</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 FlameHouse. All rights reserved.</span>
+    <span>Made with ❤️ in Karachi</span>
+  </div>
+</footer>
+
+<script>
+function submitForm() {
+  const firstName = document.getElementById('firstName').value.trim();
+  const email     = document.getElementById('email').value.trim();
+  const message   = document.getElementById('message').value.trim();
+
+  if (!firstName || !email || !message) {
+    alert('Please fill in at least your name, email and message.');
+    return;
+  }
+
+  const btn = document.querySelector('.form-submit');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    btn.textContent = '✅ Sent!';
+    document.getElementById('successMsg').classList.add('show');
+    document.getElementById('firstName').value = '';
+    document.getElementById('lastName').value  = '';
+    document.getElementById('email').value     = '';
+    document.getElementById('phone').value     = '';
+    document.getElementById('subject').value   = '';
+    document.getElementById('message').value   = '';
+    setTimeout(() => {
+      btn.textContent = 'Send Message 🚀';
+      btn.disabled = false;
+    }, 3000);
+  }, 1200);
+}
+</script>
+</body>
+</html>

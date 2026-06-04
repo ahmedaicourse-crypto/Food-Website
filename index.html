@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FlameHouse – Premium Food Experience</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(135deg, rgba(26,10,0,0.88) 0%, rgba(45,21,0,0.72) 60%, rgba(192,57,43,0.4) 100%),
+        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 120px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 120px;
+      background: linear-gradient(to bottom, transparent, var(--cream));
+    }
+
+    .hero-content {
+      max-width: 620px;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(244,161,27,0.15);
+      border: 1px solid rgba(244,161,27,0.3);
+      color: var(--gold);
+      padding: 7px 18px;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+
+    .hero-title span { color: var(--gold); }
+
+    .hero-sub {
+      color: rgba(255,255,255,0.72);
+      font-size: 1.1rem;
+      line-height: 1.75;
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .stat h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .stat p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 2px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-float {
+      position: absolute;
+      right: 8%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 5px solid rgba(244,161,27,0.3);
+      animation: float 5s ease-in-out infinite;
+      display: none;
+    }
+
+    @media (min-width: 1100px) { .hero-float { display: block; } }
+
+    .hero-float img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── FEATURED ── */
+    .featured {
+      padding: 100px 5%;
+      background: var(--cream);
+    }
+
+    .featured-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    /* ── DEALS ── */
+    .deals {
+      padding: 80px 5%;
+      background: var(--dark-2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .deals::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(192,57,43,0.25) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .deals-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .deal-card {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      min-height: 280px;
+      display: flex;
+      align-items: flex-end;
+      padding: 32px;
+      cursor: pointer;
+      transition: transform 0.35s;
+    }
+
+    .deal-card:hover { transform: scale(1.02); }
+
+    .deal-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,10,0,0.85) 0%, rgba(26,10,0,0.1) 60%);
+      z-index: 1;
+    }
+
+    .deal-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .deal-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .deal-off {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 4px 14px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .deal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .deal-sub {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.88rem;
+    }
+
+    .deal-big {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      min-height: 580px;
+    }
+
+    @media (max-width: 768px) {
+      .deals-inner { grid-template-columns: 1fr; }
+      .deal-big { grid-column: 1; grid-row: auto; min-height: 280px; }
+    }
+
+    /* ── CATEGORIES STRIP ── */
+    .categories {
+      padding: 60px 5%;
+      background: var(--white);
+    }
+
+    .cat-grid {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+      margin-top: 40px;
+    }
+    .cat-grid::-webkit-scrollbar { display: none; }
+
+    .cat-item {
+      flex: 0 0 auto;
+      text-align: center;
+      padding: 20px 28px;
+      background: var(--cream);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      min-width: 110px;
+      border: 2px solid transparent;
+    }
+
+    .cat-item:hover, .cat-item.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      transform: translateY(-4px);
+    }
+
+    .cat-item:hover span, .cat-item.active span { color: var(--white); }
+    .cat-item:hover p, .cat-item.active p { color: rgba(255,255,255,0.75); }
+
+    .cat-item span { font-size: 2rem; display: block; margin-bottom: 8px; }
+
+    .cat-item p {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      transition: color 0.3s;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      padding: 100px 5%;
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .testimonials .section-title { margin: 0 auto 16px; }
+    .testimonials .section-sub { margin: 0 auto 56px; }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .testi-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: left;
+      box-shadow: 0 4px 20px rgba(26,10,0,0.06);
+    }
+
+    .testi-stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 16px; }
+
+    .testi-text {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: var(--charcoal);
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testi-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--crimson));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      color: var(--white);
+    }
+
+    .testi-name { font-weight: 600; font-size: 0.9rem; color: var(--dark); }
+    .testi-role { font-size: 0.78rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-icon">🔥</div>
+    <div class="logo-text">Flame<span>House</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="menu.html" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">⭐ Karachi's Finest Since 2010</div>
+    <h1 class="hero-title">
+      Taste the<br/>
+      <span>Fire &</span><br/>
+      Flavour
+    </h1>
+    <p class="hero-sub">
+      Premium grills, wood-fired pizzas, and recipes passed down through generations. Every bite is an experience crafted with passion.
+    </p>
+    <div class="hero-btns">
+      <a href="menu.html" class="btn btn-primary">🍽️ Explore Menu</a>
+      <a href="about.html" class="btn btn-outline">Our Story →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><h3>50+</h3><p>Menu Items</p></div>
+      <div class="stat"><h3>15K+</h3><p>Happy Customers</p></div>
+      <div class="stat"><h3>4.9★</h3><p>Average Rating</p></div>
+    </div>
+  </div>
+
+  <div class="hero-float">
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Burger"/>
+  </div>
+</section>
+
+<!-- CATEGORY STRIP -->
+<section class="categories">
+  <div style="text-align:center;">
+    <div class="section-tag">Browse by Category</div>
+    <h2 class="section-title" style="text-align:center;">What Are You<br/><span>Craving Today?</span></h2>
+  </div>
+  <div class="cat-grid">
+    <a href="menu.html#burgers" class="cat-item active">
+      <span>🍔</span><p>Burgers</p>
+    </a>
+    <a href="menu.html#pizza" class="cat-item">
+      <span>🍕</span><p>Pizza</p>
+    </a>
+    <a href="menu.html#bbq" class="cat-item">
+      <span>🥩</span><p>BBQ</p>
+    </a>
+    <a href="menu.html#fastfood" class="cat-item">
+      <span>🍟</span><p>Fast Food</p>
+    </a>
+    <a href="menu.html#desserts" class="cat-item">
+      <span>🍦</span><p>Desserts</p>
+    </a>
+    <a href="menu.html#drinks" class="cat-item">
+      <span>🥤</span><p>Drinks</p>
+    </a>
+  </div>
+</section>
+
+<!-- FEATURED FOODS -->
+<section class="featured">
+  <div class="featured-header">
+    <div>
+      <div class="section-tag">Chef's Picks</div>
+      <h2 class="section-title">Featured <span>Favourites</span></h2>
+      <p class="section-sub">Hand-selected by our chefs — the dishes our guests keep coming back for.</p>
+    </div>
+    <a href="menu.html" class="btn btn-outline" style="color:var(--crimson);border-color:var(--crimson);">View Full Menu →</a>
+  </div>
+
+  <div class="featured-grid">
+
+    <!-- Card 1 -->
+    <div class="food-card">
+      <div class="food-card-img-wrap">
+        <img class="food-card-img"
+          src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80"
+          alt="FlameHouse Signature Burger"/>
+        <span class="food-badge">⭐ Best Seller</span>
+      </div>
+      <div class="food-card-body">
+        <div class="food-card-name">FlameHouse Signature Burger</div>
+        <p class="food-card-desc">Double smash patty, aged cheddar, caramelized onions, secret flame sauce on a brioche bun.</p>
+        <div class="food-card-footer">
+          <span class="food-price">Rs. 850</span>
+          <button class="add-btn" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="food-card">
+      <div class="food-card-img-wrap">
+        <img class="food-card-img"
+          src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80"
+          alt="Wood-Fired Margherita Pizza"/>
+        <span class="food-badge">🔥 Hot Pick</span>
+      </div>
+      <div class="food-card-body">
+        <div class="food-card-name">Wood-Fired Margherita</div>
+        <p class="food-card-desc">San Marzano tomatoes, fresh mozzarella, basil, extra-virgin olive oil. Baked in our 450°C wood oven.</p>
+        <div class="food-card-footer">
+          <span class="food-price">Rs. 1,100</span>
+          <button class="add-btn" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="food-card">
+      <div class="food-card-img-wrap">
+        <img class="food-card-img"
+          src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=600&q=80"
+          alt="BBQ Mixed Grill Platter"/>
+        <span class="food-badge">🏆 Top Rated</span>
+      </div>
+      <div class="food-card-body">
+        <div class="food-card-name">BBQ Mixed Grill Platter</div>
+        <p class="food-card-desc">Seekh kebabs, chicken tikka, lamb chops, served with naan, raita & grilled vegetables.</p>
+        <div class="food-card-footer">
+          <span class="food-price">Rs. 1,850</span>
+          <button class="add-btn" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DEALS SECTION -->
+<section class="deals">
+  <div style="margin-bottom:48px; position:relative; z-index:2;">
+    <div class="section-tag" style="background:rgba(244,161,27,0.15);color:var(--gold);">Limited Time</div>
+    <h2 class="section-title" style="color:var(--white);">Special <span style="color:var(--gold);">Deals</span></h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.55);">Don't miss out — these offers are too good to last.</p>
+  </div>
+
+  <div class="deals-inner">
+
+    <!-- Big Deal -->
+    <div class="deal-card deal-big">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80" alt="BBQ Deal"/>
+      <div class="deal-content">
+        <span class="deal-off">30% OFF</span>
+        <div class="deal-title">Weekend BBQ<br/>Feast for 4</div>
+        <div class="deal-sub">Includes full platter + 4 drinks + dessert<br/>Valid Sat & Sun only</div>
+        <a href="menu.html" class="btn btn-gold" style="margin-top:20px;display:inline-flex;">Grab Deal →</a>
+      </div>
+    </div>
+
+    <!-- Small Deal 1 -->
+    <div class="deal-card">
+      <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600&q=80" alt="Burger Deal"/>
+      <div class="deal-content">
+        <span class="deal-off">Buy 2 Get 1</span>
+        <div class="deal-title">Burger Bonanza</div>
+        <div class="deal-sub">All burgers — every Tuesday</div>
+      </div>
+    </div>
+
+    <!-- Small Deal 2 -->
+    <div class="deal-card">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Pizza Deal"/>
+      <div class="deal-content">
+        <span class="deal-off">20% OFF</span>
+        <div class="deal-title">Pizza Nights</div>
+        <div class="deal-sub">Every Thursday after 7 PM</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-tag" style="margin:0 auto 16px;">Customer Love</div>
+  <h2 class="section-title">What Our Guests <span>Say</span></h2>
+  <p class="section-sub">Over 15,000 happy customers can't be wrong.</p>
+
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The BBQ platter is absolutely incredible — best I've had in Karachi. The smokiness is just perfect, and the portions are very generous."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <div class="testi-name">Ahmed Raza</div>
+          <div class="testi-role">Regular Customer</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"FlameHouse pizzas are on another level. The wood-fired crust is crispy yet soft inside. I bring my whole family here every weekend!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div>
+          <div class="testi-name">Sara Khan</div>
+          <div class="testi-role">Food Blogger</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Their Signature Burger is a masterpiece. The secret flame sauce is what makes it unforgettable. Highly recommend to everyone!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">U</div>
+        <div>
+          <div class="testi-name">Usman Malik</div>
+          <div class="testi-role">Food Enthusiast</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🔥</div>
+        <div class="logo-text">Flame<span>House</span></div>
+      </a>
+      <p>Premium food experiences in the heart of Karachi. Every dish tells a story of passion, quality, and unforgettable flavour.</p>
+      <div class="social-links" style="margin-top:20px;">
+        <a href="#">📘</a>
+        <a href="#">📸</a>
+        <a href="#">🐦</a>
+        <a href="#">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="menu.html#burgers">Burgers</a></li>
+        <li><a href="menu.html#pizza">Pizza</a></li>
+        <li><a href="menu.html#bbq">BBQ</a></li>
+        <li><a href="menu.html#desserts">Desserts</a></li>
+        <li><a href="menu.html#drinks">Drinks</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Visit Us</h4>
+      <p>📍 Block 14, Gulshan-e-Iqbal, Karachi</p>
+      <p>📞 +92 321 456 7890</p>
+      <p>✉️ hello@flamehouse.pk</p>
+      <p>🕐 Daily: 11 AM – 1 AM</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 FlameHouse. All rights reserved.</span>
+    <span>Made with ❤️ in Karachi</span>
+  </div>
+</footer>
+
+<script>
+  // Category active state
+  document.querySelectorAll('.cat-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.cat-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+    });
+  });
+
+  // Add to cart feedback
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.textContent = '✓';
+      this.style.background = '#27ae60';
+      setTimeout(() => {
+        this.textContent = '+';
+        this.style.background = '';
+      }, 1200);
+    });
+  });
+</script>
+</body>
+</html>
